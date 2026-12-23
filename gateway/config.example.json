@@ -1,0 +1,80 @@
+{
+  "protocolVersion": "v1",
+  "readOnly": true,
+  "allowWriteOperations": false,
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8089,
+    "healthPort": 8090,
+    "tls": {
+      "enabled": false,
+      "certPath": "",
+      "keyPath": "",
+      "caPath": "",
+      "requireClientCert": false
+    },
+    "originAllowlist": [
+      "http://localhost:3000",
+      "http://127.0.0.1:3000",
+      "https://localhost:3000",
+      "null"
+    ],
+    "maxConnections": 16,
+    "maxMessageBytes": 131072,
+    "maxRequestsPerSec": 40,
+    "heartbeatMs": 10000,
+    "batchFlushMs": 250,
+    "batchMaxRows": 500,
+    "ringBufferSize": 10000,
+    "backpressureQueueLimit": 4000
+  },
+  "auth": {
+    "required": true,
+    "tokenEnvVar": "GATEWAY_AUTH_TOKEN",
+    "tokenTtlSec": 3600,
+    "allowEphemeralToken": true
+  },
+  "security": {
+    "allowLoopbackWitsml": false,
+    "witsmlHostAllowlist": [],
+    "redactLogKeys": ["password", "token", "authorization", "cookie", "secret"]
+  },
+  "witsml": {
+    "enabled": false,
+    "endpointUrl": "",
+    "soapVersion": "1.1",
+    "preferredVersion": "1.4.1.1",
+    "fallbackVersion": "1.3.1.1",
+    "authType": "basic",
+    "usernameEnvVar": "WITSML_USERNAME",
+    "passwordEnvVar": "WITSML_PASSWORD",
+    "bearerTokenEnvVar": "WITSML_BEARER_TOKEN",
+    "timeoutMs": 15000,
+    "pollIntervalMs": 2000,
+    "maxReturnNodes": 500,
+    "maxRetries": 6,
+    "backoffBaseMs": 500,
+    "backoffMaxMs": 30000,
+    "rejectUnauthorized": true,
+    "mnemonicMapFile": "./witsml-mnemonics.default.json"
+  },
+  "wits0": {
+    "enabled": false,
+    "mode": "tcp-client",
+    "host": "127.0.0.1",
+    "port": 14001,
+    "serialPath": "/dev/ttyUSB0",
+    "baudRate": 9600,
+    "dataBits": 8,
+    "parity": "none",
+    "stopBits": 1,
+    "reconnectBaseMs": 500,
+    "reconnectMaxMs": 30000,
+    "mapFile": "./wits0-map.default.json",
+    "sourceTimezoneOffsetMin": 0
+  },
+  "logging": {
+    "level": "info",
+    "format": "json"
+  }
+}

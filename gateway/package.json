@@ -1,0 +1,22 @@
+{
+  "name": "roplog-rt-gateway",
+  "version": "1.0.0",
+  "description": "Pasarela de solo lectura WITSML (1.3.1.1/1.4.1.1 SOAP) y WITS Level 0 (TCP/Serial) hacia WebSocket JSON v1 para Drilling ROPlog C.A.",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js",
+    "mock:witsml": "node mocks/witsml-mock.js",
+    "mock:wits0": "node mocks/wits0-mock.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0",
+    "fast-xml-parser": "^4.5.0"
+  },
+  "optionalDependencies": {
+    "serialport": "^12.0.0"
+  }
+}
